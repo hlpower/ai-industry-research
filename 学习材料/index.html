@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 产业链投资学习手册</title>
+
+<!-- Markdown 渲染（锁定 v12 稳定版） -->
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<!-- 代码高亮 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11/styles/github.min.css" id="hljs-light">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11/styles/github-dark.min.css" id="hljs-dark" disabled>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11/lib/core.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11/lib/languages/javascript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11/lib/languages/plaintext.min.js"></script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- 顶栏 -->
+<header class="topbar">
+  <button class="menu-toggle" id="menuToggle" aria-label="菜单">☰</button>
+  <div class="brand">
+    <span class="logo">📈</span>
+    <span class="title">AI 产业链投资学习手册</span>
+    <span class="subtitle">v1.0 · 2.5h 深度版</span>
+  </div>
+  <div class="topbar-right">
+    <input type="text" id="searchInput" placeholder="🔍 搜索章节 / 关键词..." />
+    <button class="theme-toggle" id="themeToggle" title="切换主题">🌙</button>
+  </div>
+</header>
+
+<div class="app">
+  <!-- 侧边栏 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span>📚 学习路径</span>
+      <span class="total-time">总时长 ≈ 2h 35m</span>
+    </div>
+    <nav id="nav"></nav>
+    <div class="sidebar-footer">
+      <div class="progress-wrap">
+        <div class="progress-label">已学 <span id="readCount">0</span>/14</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <button class="reset-btn" id="resetProgress">清空进度</button>
+    </div>
+  </aside>
+
+  <!-- 主内容 -->
+  <main class="main">
+    <div class="content-wrapper">
+      <article class="content" id="content">
+        <div class="welcome">
+          <h1>👋 欢迎开始 AI 产业链投资学习</h1>
+          <p class="lead">这是一套基于你提供的产业链图（高盛光通信全图 + 熊猫校长 AI 全景图）整理的深度学习材料，重点覆盖你重仓的 <strong>CRWV / NBIS / IREN</strong> 等 Neocloud 标的。</p>
+          
+          <div class="cards">
+            <div class="card" data-jump="README.md">
+              <h3>🗺️ 开始前：阅读导航</h3>
+              <p>了解学习路径、一图看懂 7 层结构</p>
+            </div>
+            <div class="card" data-jump="00_总览与方法论.md">
+              <h3>🎯 第 0 章：方法论</h3>
+              <p>投资视角研究产业链的 5 核心问题</p>
+            </div>
+            <div class="card highlight" data-jump="06_Neocloud专章_CRWV_NBIS_IREN.md">
+              <h3>⭐ 第 6 章：Neocloud 专章</h3>
+              <p>CRWV / NBIS / IREN 深度对比（重仓必读）</p>
+            </div>
+            <div class="card highlight" data-jump="06b_CRWV风险复盘.md">
+              <h3>⚠️ 第 6.5 章：CRWV 风险</h3>
+              <p>5 大风险 + 空头论点 + 月度审视清单</p>
+            </div>
+            <div class="card" data-jump="09_板块轮动复盘_2014_2026.md">
+              <h3>📊 第 9 章：10 年复盘</h3>
+              <p>产业链时间轴 + 板块轮动逻辑</p>
+            </div>
+            <div class="card" data-jump="12_个人投资框架输出.md">
+              <h3>📋 第 12 章：投资框架</h3>
+              <p>完整总表 + 跟踪清单 + 投资哲学</p>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <strong>💡 使用提示</strong>
+            <ul>
+              <li>点击左侧章节开始学习，每章会自动标记为"已读"</li>
+              <li>右侧会显示当前章节目录（TOC），点击可快速跳转</li>
+              <li>右上角可搜索关键词（如 "CRWV"、"HBM"、"折旧"）</li>
+              <li>支持深色/浅色主题切换</li>
+              <li>进度会自动保存在本地浏览器</li>
+            </ul>
+          </div>
+
+          <div class="disclaimer">
+            <strong>⚠️ 免责声明</strong><br>
+            本手册内容为产业链研究框架整理，部分数据为公开信息或合理估算，不构成投资建议。实际投资决策请以最新一手财报和权威数据为准。
+          </div>
+        </div>
+      </article>
+
+      <!-- 右侧 TOC -->
+      <aside class="toc" id="toc">
+        <div class="toc-header">📑 本章目录</div>
+        <div id="tocContent"><p class="toc-empty">选择章节后显示</p></div>
+      </aside>
+    </div>
+
+    <!-- 底部导航 -->
+    <div class="bottom-nav" id="bottomNav" style="display:none">
+      <button class="nav-btn" id="prevBtn">← 上一章</button>
+      <button class="mark-btn" id="markBtn">✓ 标记已读</button>
+      <button class="nav-btn" id="nextBtn">下一章 →</button>
+    </div>
+  </main>
+</div>
+
+<!-- 遮罩层（移动端） -->
+<div class="overlay" id="overlay"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
